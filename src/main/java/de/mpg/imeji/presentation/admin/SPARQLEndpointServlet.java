@@ -19,8 +19,9 @@ import org.apache.jena.query.ReadWrite;
 import org.apache.jena.query.ResultSet;
 import org.apache.jena.query.ResultSetFormatter;
 import org.apache.jena.query.Syntax;
+import org.apache.jena.sparql.resultset.RDFOutput;
 import org.apache.jena.sparql.resultset.ResultsFormat;
-import org.apache.jena.tdb.TDB;
+import org.apache.jena.tdb1.TDB1;
 
 import de.mpg.imeji.logic.config.Imeji;
 import de.mpg.imeji.logic.security.authorization.util.SecurityUtil;
@@ -49,12 +50,17 @@ public class SPARQLEndpointServlet extends HttpServlet {
         Imeji.dataset.begin(ReadWrite.READ);
         final Query sparql = QueryFactory.create(q, Syntax.syntaxARQ);
         final QueryExecution exec = initQueryExecution(sparql, model);
-        exec.getContext().set(TDB.symUnionDefaultGraph, true);
+        exec.getContext().set(TDB1.symUnionDefaultGraph, true);
         final ResultSet result = exec.execSelect();
         if ("table".equals(format)) {
           ResultSetFormatter.out(resp.getOutputStream(), result);
-        } else {
+        } else if ("csv".equals(format) || "json".equals(format) || "tsv".equals(format)) {
           ResultSetFormatter.output(resp.getOutputStream(), result, getFormat(format));
+        } else if ("ttl".equals(format)) {
+          RDFOutput.outputAsRDF(resp.getOutputStream(), "TTL", result);
+        } else {
+          // Keep the historical default output (RDF/XML representation of the result set)
+          RDFOutput.outputAsRDF(resp.getOutputStream(), "RDF/XML-ABBREV", result);
         }
       } catch (final Exception e) {
         LOGGER.error("spraql error: ", e);
@@ -97,16 +103,12 @@ public class SPARQLEndpointServlet extends HttpServlet {
 
   private ResultsFormat getFormat(String format) {
     if ("csv".equals(format)) {
-      return ResultsFormat.FMT_RS_CSV;
+      return ResultsFormat.CSV;
     } else if ("json".equals(format)) {
-      return ResultsFormat.FMT_RS_JSON;
+      return ResultsFormat.JSON;
     } else if ("tsv".equals(format)) {
-      return ResultsFormat.FMT_RS_TSV;
-    } else if ("ttl".equals(format)) {
-      return ResultsFormat.FMT_RDF_TTL;
-    } /*
-       * else if ("bio".equals(format)) { return ResultsFormat.FMT_RS_BIO; }
-       */
-    return ResultsFormat.FMT_RDF_XML;
+      return ResultsFormat.TSV;
+    }
+    return ResultsFormat.XML;
   }
 }

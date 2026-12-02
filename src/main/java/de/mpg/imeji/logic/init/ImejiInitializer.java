@@ -21,8 +21,8 @@ import org.apache.jena.Jena;
 import org.apache.jena.query.ReadWrite;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
-import org.apache.jena.tdb.TDB;
-import org.apache.jena.tdb.TDBFactory;
+import org.apache.jena.tdb1.TDB1;
+import org.apache.jena.tdb1.TDB1Factory;
 
 import de.mpg.imeji.exceptions.AlreadyExistsException;
 import de.mpg.imeji.exceptions.ImejiException;
@@ -108,7 +108,7 @@ public class ImejiInitializer {
       Imeji.tdbPath = f.getAbsolutePath();
     }
     LOGGER.info("Initializing Jena dataset (" + Imeji.tdbPath + ")...");
-    Imeji.dataset = Imeji.tdbPath != null ? TDBFactory.createDataset(Imeji.tdbPath) : TDBFactory.createDataset();
+    Imeji.dataset = Imeji.tdbPath != null ? TDB1Factory.createDataset(Imeji.tdbPath) : TDB1Factory.createDataset();
     LOGGER.info("... dataset done!");
     LOGGER.info("Initializing Jena models...");
     Imeji.collectionModel = ImejiInitializer.getModelName(CollectionImeji.class);
@@ -303,11 +303,11 @@ public class ImejiInitializer {
     Imeji.locksSurveyor.terminate();
     LOGGER.info("...done");
     LOGGER.info("Closing Jena! TDB...");
-    TDB.sync(Imeji.dataset);
+    TDB1.sync(Imeji.dataset);
     LOGGER.info("sync done");
     Imeji.dataset.close();
     LOGGER.info("dataset closed");
-    TDB.closedown();
+    TDB1.closedown();
     LOGGER.info("tdb closed");
     StoreConnection.release(Location.create(Imeji.tdbPath));
     LOGGER.info("location released");

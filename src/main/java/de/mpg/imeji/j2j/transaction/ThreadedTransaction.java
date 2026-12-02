@@ -9,7 +9,7 @@ import java.util.concurrent.Future;
 
 import org.apache.jena.Jena;
 import org.apache.jena.query.Dataset;
-import org.apache.jena.tdb.TDBFactory;
+import org.apache.jena.tdb1.TDB1Factory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -48,7 +48,7 @@ public class ThreadedTransaction implements Callable<Integer> {
    */
   @Override
   public Integer call() throws Exception {
-    final Dataset ds = TDBFactory.createDataset(tdbPath);
+    final Dataset ds = TDB1Factory.createDataset(tdbPath);
     try {
       myTransaction.start(ds);
     } finally {

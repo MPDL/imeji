@@ -7,8 +7,7 @@ import java.util.List;
 
 import org.apache.commons.io.FileUtils;
 
-import org.apache.jena.tdb.TDB;
-
+import org.apache.jena.tdb1.TDB1;
 import org.apache.jena.tdb1.base.block.FileMode;
 import org.apache.jena.tdb1.sys.StoreConnection;
 import org.apache.jena.tdb1.sys.SystemTDB;
@@ -85,13 +84,12 @@ public class JenaUtil {
     ImejiInitializer.getNIGHTLY_EXECUTOR().stop();
 
     LOGGER.info("Closing Jena:");
-    TDB.sync(Imeji.dataset);
+    TDB1.sync(Imeji.dataset);
     LOGGER.info("Jena Sync done! ");
-    // TDBFactory.reset();
     LOGGER.info("Reset internal state, releasing all datasets done! ");
     Imeji.dataset.close();
     LOGGER.info("Dataset closed!");
-    TDB.closedown();
+    TDB1.closedown();
     TDBMaker.resetCache();
     StoreConnection.release(Location.create(TDB_PATH));
     LOGGER.info("TDB Location released!");

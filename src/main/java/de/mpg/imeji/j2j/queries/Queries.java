@@ -11,7 +11,8 @@ import org.apache.jena.query.QuerySolution;
 import org.apache.jena.query.ResultSet;
 import org.apache.jena.query.Syntax;
 import org.apache.jena.rdf.model.RDFNode;
-import org.apache.jena.tdb.TDB;
+import org.apache.jena.tdb1.TDB1;
+
 
 /**
  * Utility class for executing SPARQL queries from within Jena transaction.
@@ -33,7 +34,7 @@ public class Queries {
     final Query q = QueryFactory.create(sparqlQuery, Syntax.syntaxARQ);
     // set the model for more efficient handling
     final QueryExecution qexec = QueryExecutionFactory.create(q, dataset.getNamedModel(modelName));
-    qexec.getContext().set(TDB.symUnionDefaultGraph, true);
+    qexec.getContext().set(TDB1.symUnionDefaultGraph, true);
     //qexec.setTimeout(-1);
 
     LinkedList<String> resultURIs = new LinkedList<String>();

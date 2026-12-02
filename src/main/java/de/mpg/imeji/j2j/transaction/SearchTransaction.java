@@ -13,7 +13,7 @@ import org.apache.jena.query.ResultSet;
 import org.apache.jena.query.Syntax;
 import org.apache.jena.rdf.model.Literal;
 import org.apache.jena.rdf.model.RDFNode;
-import org.apache.jena.tdb.TDB;
+import org.apache.jena.tdb1.TDB1;
 
 import de.mpg.imeji.exceptions.ImejiException;
 
@@ -51,7 +51,7 @@ public class SearchTransaction extends Transaction {
   protected void execute(Dataset ds) throws ImejiException {
     final Query q = QueryFactory.create(searchQuery, Syntax.syntaxARQ);
     final QueryExecution qexec = initQueryExecution(ds, q);
-    qexec.getContext().set(TDB.symUnionDefaultGraph, true);
+    qexec.getContext().set(TDB1.symUnionDefaultGraph, true);
     //qexec.setTimeout(-1);
     try {
       final ResultSet rs = qexec.execSelect();
