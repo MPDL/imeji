@@ -31,7 +31,6 @@ import org.apache.tika.mime.MimeTypes;
 
 import de.mpg.imeji.exceptions.ImejiException;
 import de.mpg.imeji.exceptions.UnprocessableError;
-import org.checkerframework.common.reflection.qual.GetMethod;
 
 /**
  * Util class fore the storage package
